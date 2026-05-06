@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Spreadsheet Workflow Journal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a href="#workflow">Workflow</a>
+        <a href="#formulas">Formulas</a>
+        <a href="#charts">Charts</a>
+        <a href="#downloads">Files</a>
+      </nav>
+      <section class="hero">
+        <p class="eyebrow">Teaching journal</p>
+        <h1>Using AI to turn raw spreadsheet data into audited formulas and insight-ready charts</h1>
+        <p>
+          This page documents a short, iterative AI-assisted workflow: fill missing values with formulas,
+          simplify them after feedback, and create chart worksheets that explain the business story.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-link" href="assets/SalesDataTest_with_charts.xlsx">Open final workbook</a>
+          <a class="secondary-link" href="assets/SalesDataTest.xlsx">View source workbook</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="summary-band" aria-label="Project summary">
+        <article>
+          <span>01</span>
+          <h2>Formula completion</h2>
+          <p>Blank Unit Price, Revenue, Unit Cost, and Profit fields were populated using spreadsheet formulas.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>User feedback loop</h2>
+          <p>The first formula style was correct but too complex, so it was revised to simpler VLOOKUP formulas.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Insight charts</h2>
+          <p>Separate chart worksheets were added for trend, product, channel-region, and rep performance.</p>
+        </article>
+      </section>
+
+      <section id="workflow" class="content-section">
+        <div class="section-intro">
+          <p class="eyebrow">Prompt journal</p>
+          <h2>How the conversation shaped the output</h2>
+          <p>
+            Each user request tightened the result. The AI did the workbook edits, verified the formulas,
+            rendered previews, and adjusted the output when feedback exposed a better teaching approach.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="marker">1</div>
+            <div>
+              <h3>Populate missing spreadsheet fields</h3>
+              <p class="prompt-label">Enhanced prompt</p>
+              <blockquote>
+                Revise SalesDataTest.xlsx by filling columns H to K in the SalesData sheet using formulas,
+                not hardcoded values. Preserve the workbook structure.
+              </blockquote>
+              <p class="response-label">AI output</p>
+              <p>
+                The missing financial columns were populated from the lookup sheet and calculated row by row.
+                The revised workbook was exported for review.
+              </p>
+              <a href="assets/SalesDataTest_revised.xlsx">Formula workbook, first version</a>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="marker">2</div>
+            <div>
+              <h3>Simplify the formulas for teaching</h3>
+              <p class="prompt-label">Enhanced prompt</p>
+              <blockquote>
+                Explain the formulas and simplify them so they are easy to audit. Use formulas that a learner
+                can understand, such as VLOOKUP and direct arithmetic.
+              </blockquote>
+              <p class="response-label">AI output</p>
+              <p>
+                The workbook was revised to use VLOOKUP for pricing and cost, plus direct formulas for revenue
+                and profit. This made the logic easier to teach and inspect.
+              </p>
+              <a href="assets/SalesDataTest_revised_simple.xlsx">Simplified formula workbook</a>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="marker">3</div>
+            <div>
+              <h3>Create charts from the completed data</h3>
+              <p class="prompt-label">Enhanced prompt</p>
+              <blockquote>
+                Starting from the completed SalesData workbook, create separate worksheets with insightful charts
+                and supporting summary tables.
+              </blockquote>
+              <p class="response-label">AI output</p>
+              <p>
+                Four chart worksheets were created. The AI rendered the charts, caught a blank channel chart caused
+                by a criteria mismatch, fixed it, and exported the final workbook.
+              </p>
+              <a href="assets/SalesDataTest_with_charts.xlsx">Final workbook with charts</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="formulas" class="content-section formula-section">
+        <div class="section-intro">
+          <p class="eyebrow">Formula audit</p>
+          <h2>Simple formulas that make the workbook transparent</h2>
+          <p>
+            The final formulas are designed for clarity. They use product names in SalesData to retrieve price
+            and cost from LookupTables, then calculate revenue and profit.
+          </p>
+        </div>
+
+        <div class="formula-grid">
+          <article>
+            <h3>H5 Unit Price</h3>
+            <code>=VLOOKUP(E5,LookupTables!$A$5:$D$10,3,FALSE)</code>
+            <p>Find the product in E5 and return its unit price from the third column of the lookup table.</p>
+          </article>
+          <article>
+            <h3>I5 Revenue</h3>
+            <code>=G5*H5</code>
+            <p>Multiply units sold by unit price.</p>
+          </article>
+          <article>
+            <h3>J5 Unit Cost</h3>
+            <code>=VLOOKUP(E5,LookupTables!$A$5:$D$10,4,FALSE)</code>
+            <p>Find the product in E5 and return its unit cost from the fourth column of the lookup table.</p>
+          </article>
+          <article>
+            <h3>K5 Profit</h3>
+            <code>=I5-(G5*J5)</code>
+            <p>Subtract total cost from revenue.</p>
+          </article>
+        </div>
+
+        <figure class="wide-figure">
+          <img src="assets/SalesData_simplified_preview.png" alt="Preview of SalesData sheet with simplified formulas populated" />
+          <figcaption>SalesData after formula completion. The values remain formula-driven, so the workbook is editable and auditable.</figcaption>
+        </figure>
+      </section>
+
+      <section id="charts" class="content-section">
+        <div class="section-intro">
+          <p class="eyebrow">Reports and insights</p>
+          <h2>Charts added to make the data teachable</h2>
+          <p>
+            The final workbook contains separate chart sheets, each built around a specific business question.
+          </p>
+        </div>
+
+        <div class="chart-gallery">
+          <figure>
+            <img src="assets/Chart_-_Monthly_Trend.png" alt="Monthly revenue and profit trend chart" />
+            <figcaption>
+              <strong>Monthly trend:</strong> April has the strongest revenue and profit. The full-year margin is about 36.5%.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="assets/Chart_-_Product_Performance.png" alt="Product revenue and profit chart" />
+            <figcaption>
+              <strong>Product performance:</strong> Alpha Laptop dominates revenue, while Cipher Suite has the highest margin.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="assets/Chart_-_Channel_Region_Mix.png" alt="Channel revenue split by region chart" />
+            <figcaption>
+              <strong>Channel and region mix:</strong> Direct sales drive most revenue in both East and North.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="assets/Chart_-_Rep_Performance.png" alt="Sales rep revenue and profit chart" />
+            <figcaption>
+              <strong>Rep performance:</strong> Chloe Lim leads revenue, while Emma Patel has the best margin profile.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-section teaching-section">
+        <div class="section-intro">
+          <p class="eyebrow">Teaching takeaway</p>
+          <h2>Why this is a strong AI workflow</h2>
+        </div>
+        <div class="takeaways">
+          <article>
+            <h3>AI accelerates mechanical work</h3>
+            <p>Formula filling, chart creation, and workbook exporting are repetitive tasks that AI can complete quickly.</p>
+          </article>
+          <article>
+            <h3>Human feedback improves quality</h3>
+            <p>The request to simplify formulas made the workbook better for learning, review, and trust.</p>
+          </article>
+          <article>
+            <h3>Verification matters</h3>
+            <p>Rendered chart previews helped catch and repair a blank chart before the final workbook was delivered.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="downloads" class="download-band">
+        <div>
+          <p class="eyebrow">Artifacts</p>
+          <h2>Workbook outputs</h2>
+          <p>Use these files to demonstrate the progression from raw data to formula-complete workbook to chart-ready report.</p>
+        </div>
+        <div class="download-list">
+          <a href="assets/SalesDataTest.xlsx">Original workbook</a>
+          <a href="assets/SalesDataTest_revised_simple.xlsx">Workbook with simplified formulas</a>
+          <a href="assets/SalesDataTest_with_charts.xlsx">Final workbook with charts</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
